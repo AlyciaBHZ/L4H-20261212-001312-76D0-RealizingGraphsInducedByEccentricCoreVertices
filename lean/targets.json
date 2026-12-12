@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001312-76D0-RealizingGraphsInducedByEccentricCoreVertices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple connected undirected graph $H$ and vertices $v,u\\in V(H)$, let $f_H(v,u)$ be the number of connected subgraphs of $H$ containing both vertices. Distinct choices of edges count separately, and single-vertex subgraphs are included. Define the eccentric subgraph number and the set of core vertices by\n\n$$\n\\varepsilon_H(v)=\\min_{u\\in V(H)} f_H(v,u),\\qquad\nC(H)=\\{v\\in V(H)\\mid \\forall w\\in V(H),\\ \\varepsilon_H(w)\\le \\varepsilon_H(v)\\}.\n$$\n\nThe minimum ranges over all vertices, including $u=v$. Given any finite simple connected undirected graph $G$, does there exist a finite simple connected undirected graph $H$ such that $H[C(H)]$, the subgraph induced by all its core vertices, is isomorphic to $G$?",
+          "title": "Realizing graphs on vertices of maximum eccentric subgraph number",
+          "value": "The question asks whether every finite connected graph occurs as the graph induced by the entire set of vertices maximizing the eccentric subgraph number in a finite connected host."
+        },
+        "zh": {
+          "statement": "设 $H$ 是有限简单连通无向图。对顶点 $v,u\\in V(H)$，记 $f_H(v,u)$ 为 $H$ 中同时包含这两个顶点的连通子图数。边集不同的子图分别计数，单顶点子图也计入。定义偏心子图数与核心顶点集如下。\n\n$$\n\\varepsilon_H(v)=\\min_{u\\in V(H)} f_H(v,u),\\qquad\nC(H)=\\{v\\in V(H)\\mid \\forall w\\in V(H),\\ \\varepsilon_H(w)\\le \\varepsilon_H(v)\\}.\n$$\n\n最小值遍历全部顶点，包括 $u=v$。给定任意有限简单连通无向图 $G$，是否存在有限简单连通无向图 $H$，使其全体核心顶点诱导的子图 $H[C(H)]$ 同构于 $G$？",
+          "title": "用偏心子图数最大的顶点实现给定图",
+          "value": "本题问每个有限连通图能否实现为某个有限连通宿主图中偏心子图数最大的全体顶点所诱导的子图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dinesh Pandey",
+          "Kamal Lochan Patra"
+        ],
+        "locator": "Section Three dot Three, Question Three dot Three Seven on page eleven. See Definition Three dot Two Nine on page ten and the graph convention in the introduction on page one.",
+        "path": "README.md",
+        "prior_credit": "Dinesh Pandey and Kamal Lochan Patra posed this realization question in the cited preprint.",
+        "revision": "65387c04811a223bca9b21902612409d8f998262",
+        "sha256": "4ce324d510add042e7de2c34f23a260fe05a28c789873dcf1bcd7027fc21bbcd"
+      },
+      "state": "preparing",
+      "target_digest": "48aaace6309ff01cb9314cb571e2fe4eb37e0d0c032bcb5805ff0a90b7c57314"
+    }
+  }
 }
