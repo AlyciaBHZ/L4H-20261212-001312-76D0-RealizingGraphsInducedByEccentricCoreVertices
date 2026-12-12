@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Given any finite simple connected undirected graph $G$, does there exist a finite simple connected undirected graph $H$",
+      "id": "input-domain",
+      "lean_fragment": "∀ (V : Type) [Finite V] (G : SimpleGraph V), G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple connected undirected graph $H$ and vertices $v,u\\in V(H)$, let $f_H(v,u)$ be the number of connected subgraphs of $H$ containing both vertices. Distinct choices of edges count separately, and single-vertex subgraphs are included.",
+      "id": "pair-count",
+      "lean_fragment": "let pairCount (W : Type) (H : SimpleGraph W) (v u : W) : ℕ :=\n    Nat.card {S : H.Subgraph // S.Connected ∧ v ∈ S.verts ∧ u ∈ S.verts}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\varepsilon_H(v)=\\min_{u\\in V(H)} f_H(v,u),\\qquad\nC(H)=\\{v\\in V(H)\\mid \\forall w\\in V(H),\\ \\varepsilon_H(w)\\le \\varepsilon_H(v)\\}.\n$$\n\nThe minimum ranges over all vertices, including $u=v$.",
+      "id": "eccentric-minimum",
+      "lean_fragment": "let eccentricNumber (W : Type) (H : SimpleGraph W) (v : W) : ℕ :=\n    sInf (Set.range (pairCount W H v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C(H)=\\{v\\in V(H)\\mid \\forall w\\in V(H),\\ \\varepsilon_H(w)\\le \\varepsilon_H(v)\\}.",
+      "id": "core-maximizers",
+      "lean_fragment": "(H.induce {v : W | ∀ w : W, eccentricNumber W H w ≤ eccentricNumber W H v}))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a finite simple connected undirected graph $H$ such that $H[C(H)]$, the subgraph induced by all its core vertices, is isomorphic to $G$?",
+      "id": "host-and-induced-isomorphism",
+      "lean_fragment": "∃ (W : Type) (H : SimpleGraph W),\n      Finite W ∧ H.Connected ∧\n        Nonempty\n          (SimpleGraph.Iso G\n            (H.induce {v : W | ∀ w : W, eccentricNumber W H w ≤ eccentricNumber W H v}))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-65387c04811a223bca9b21902612409d8f998262",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks whether every finite simple connected undirected graph is isomorphic to the subgraph induced by all the vertices of maximum eccentric subgraph number in some finite simple connected undirected host.",
+      "credit": "Dinesh Pandey and Kamal Lochan Patra posed the realization question and defined the eccentric subgraph number in their October 2021 preprint Some new central parts of connected graphs.",
+      "motivation": "Counting connected subgraphs gives a notion of graph centrality based on how many subgraphs contain a pair of vertices. The question asks which graphs can occur on the vertices selected by this notion.",
+      "statement": "For a finite simple connected undirected graph $H$ and vertices $v,u\\in V(H)$, let $f_H(v,u)$ be the number of connected subgraphs of $H$ containing both vertices. Distinct choices of edges count separately, and single-vertex subgraphs are included. Define the eccentric subgraph number and the set of core vertices by\n\n$$\n\\varepsilon_H(v)=\\min_{u\\in V(H)} f_H(v,u),\\qquad\nC(H)=\\{v\\in V(H)\\mid \\forall w\\in V(H),\\ \\varepsilon_H(w)\\le \\varepsilon_H(v)\\}.\n$$\n\nThe minimum ranges over all vertices, including $u=v$. Given any finite simple connected undirected graph $G$, does there exist a finite simple connected undirected graph $H$ such that $H[C(H)]$, the subgraph induced by all its core vertices, is isomorphic to $G$?",
+      "title": "Realizing graphs on vertices of maximum eccentric subgraph number"
+    },
+    "zh": {
+      "contribution": "形式化陈述问每个有限简单连通无向图能否同构于某个有限简单连通无向宿主图中偏心子图数达到最大值的全体顶点所诱导的子图。",
+      "credit": "Dinesh Pandey 与 Kamal Lochan Patra 在二〇二一年十月的预印本《Some new central parts of connected graphs》中定义偏心子图数并提出这个实现问题。",
+      "motivation": "同时包含两个顶点的连通子图数给出一种图中心性定义。本题问按这一定义选出的全体核心顶点能够诱导出哪些图。",
+      "statement": "设 $H$ 是有限简单连通无向图。对顶点 $v,u\\in V(H)$，记 $f_H(v,u)$ 为 $H$ 中同时包含这两个顶点的连通子图数。边集不同的子图分别计数，单顶点子图也计入。定义偏心子图数与核心顶点集如下。\n\n$$\n\\varepsilon_H(v)=\\min_{u\\in V(H)} f_H(v,u),\\qquad\nC(H)=\\{v\\in V(H)\\mid \\forall w\\in V(H),\\ \\varepsilon_H(w)\\le \\varepsilon_H(v)\\}.\n$$\n\n最小值遍历全部顶点，包括 $u=v$。给定任意有限简单连通无向图 $G$，是否存在有限简单连通无向图 $H$，使其全体核心顶点诱导的子图 $H[C(H)]$ 同构于 $G$？",
+      "title": "用偏心子图数最大的顶点实现给定图"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001312-76D0-RealizingGraphsInducedByEccentricCoreVertices",
+  "review_scope": {
+    "boundary_cases": "The count admits coincident vertices and includes the singleton when both memberships hold. The minimum ranges over all host vertices and the core predicate preserves ties. The singleton input is included.",
+    "correspondence": {
+      "conclusion": "The host must realize the given graph by graph isomorphism with the induced graph on its entire core vertex set.",
+      "correspondence": "The Lean cardinality, range infimum and comparison with every host vertex implement the three parts of the definition. Graph induction and isomorphism give the requested realization.",
+      "definitions": "Definition Three dot Two Nine first counts connected subgraphs containing both vertices, then minimizes over the second vertex and keeps every vertex that maximizes this minimum.",
+      "hypotheses": "The convention on page one makes both graphs finite, simple, connected and undirected. The source puts no additional restriction on their orders.",
+      "reviewer": "site-review-Oai6Y6ypbSPLlsaTH9GidXnixG58VVG42vvyMg-GU3o",
+      "scope": "This is the full independent question in the 2021 preprint. Theorem Three dot Three Four covers the vertex-transitive input case. Question Three dot Two Eight concerns the single-vertex subgraph number.",
+      "source_statement": "Question Three dot Three Seven on page eleven asks whether every given graph is isomorphic to the graph induced on the core vertices of some host."
+    },
+    "dependencies": "The source uses the graph convention on page one, Definition Three dot Two Nine and Question Three dot Three Seven. The target imports Mathlib and the exact proposition is pending server elaboration.",
+    "domains": "The input and host are finite simple graphs on vertex types and connectedness supplies inhabitants. Every ordinary finite graph under the paper convention has a representation of this kind.",
+    "nonvacuity": "There are connected input graphs of all positive finite orders. For any eligible host the entire host contributes to each pair count and the finite nonempty set of eccentric numbers attains a maximum.",
+    "preparer": "site-publication-65387c04811a223bca9b21902612409d8f998262",
+    "reviewer": "site-review-Oai6Y6ypbSPLlsaTH9GidXnixG58VVG42vvyMg-GU3o",
+    "source_sha256": "4ce324d510add042e7de2c34f23a260fe05a28c789873dcf1bcd7027fc21bbcd",
+    "target_digest": "48aaace6309ff01cb9314cb571e2fe4eb37e0d0c032bcb5805ff0a90b7c57314"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dinesh Pandey",
+      "Kamal Lochan Patra"
+    ],
+    "locator": "Section Three dot Three, Question Three dot Three Seven on page eleven. See Definition Three dot Two Nine on page ten and the graph convention in the introduction on page one.",
+    "path": "README.md",
+    "prior_credit": "Dinesh Pandey and Kamal Lochan Patra posed this realization question in the cited preprint.",
+    "revision": "65387c04811a223bca9b21902612409d8f998262",
+    "sha256": "4ce324d510add042e7de2c34f23a260fe05a28c789873dcf1bcd7027fc21bbcd"
+  },
+  "source_digest": "4ce324d510add042e7de2c34f23a260fe05a28c789873dcf1bcd7027fc21bbcd",
+  "sources": {
+    "README.md": {
+      "sha256": "4ce324d510add042e7de2c34f23a260fe05a28c789873dcf1bcd7027fc21bbcd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let pairCount (W : Type) (H : SimpleGraph W) (v u : W) : ℕ :=\n    Nat.card {S : H.Subgraph // S.Connected ∧ v ∈ S.verts ∧ u ∈ S.verts}\n  let eccentricNumber (W : Type) (H : SimpleGraph W) (v : W) : ℕ :=\n    sInf (Set.range (pairCount W H v))\n  ∀ (V : Type) [Finite V] (G : SimpleGraph V), G.Connected →\n    ∃ (W : Type) (H : SimpleGraph W),\n      Finite W ∧ H.Connected ∧\n        Nonempty\n          (SimpleGraph.Iso G\n            (H.induce {v : W | ∀ w : W, eccentricNumber W H w ≤ eccentricNumber W H v}))\n",
+    "state": "preparing",
+    "target_digest": "48aaace6309ff01cb9314cb571e2fe4eb37e0d0c032bcb5805ff0a90b7c57314"
+  },
+  "target_id": "proposition"
+}

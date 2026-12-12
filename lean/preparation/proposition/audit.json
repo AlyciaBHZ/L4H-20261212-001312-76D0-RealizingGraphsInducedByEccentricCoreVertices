@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The connectedness premise entails a vertex, so the empty graph is excluded and a one-vertex graph is included.",
+      "clause": "input-domain",
+      "conclusion": "Each connected input satisfying the graph convention obliges the existence of a host depending on that input.",
+      "definitions": "A SimpleGraph is irreflexive and symmetric. These two conditions give the simple undirected graphs used in the paper.",
+      "dependencies": "The input uses the Mathlib notions of finite type, simple graph and graph connectedness. Any finite graph can be relabelled on a finite type.",
+      "hypotheses": "The vertex type of the input is finite, and the premise of the implication requires that the input graph be connected.",
+      "nonvacuity": "Finite connected graphs of every positive order exist, so the quantified domain supplies genuine instances.",
+      "quantifiers": "The source starts with an arbitrary input graph, and the outer universal quantifiers bind its vertex type and graph before the host can be chosen.",
+      "scope_and_credit": "The convention on page one of the Pandey and Patra preprint applies to the input of their Question Three dot Three Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two membership conditions can hold for the same vertex. Its singleton connected subgraph contributes to that diagonal count.",
+      "clause": "pair-count",
+      "conclusion": "The Lean cardinality yields the connected subgraph count for each ordered pair of vertices specified in the source definition.",
+      "definitions": "The subtype retains an actual subgraph with its vertex and edge data. Its natural cardinality counts separate edge sets with the same vertices separately.",
+      "dependencies": "Mathlib supplies subgraphs, their connectedness and natural cardinality. Definition Three dot Two Nine specifies the mathematical count.",
+      "hypotheses": "The count is used in a finite host, so there are finitely many choices of vertices and edges. Subgraph connectedness is an explicit filter.",
+      "nonvacuity": "The whole connected host contains each chosen pair and contributes a subgraph, so every evaluated pair count is positive.",
+      "quantifiers": "The count depends on a host and two of its vertices. Each connected subgraph satisfying both memberships contributes once.",
+      "scope_and_credit": "Pandey and Patra define the two-vertex count in Definition Three dot Two Nine. Their proof of Theorem Three dot Three Four identifies the vertex and edge data counted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Evaluation at the fixed vertex itself belongs to the range. For a one-vertex host this gives the sole value in the range.",
+      "clause": "eccentric-minimum",
+      "conclusion": "The result is the eccentric subgraph number of the fixed vertex, with the minimum taken over exactly the values in the source.",
+      "definitions": "The natural-number infimum of the range of pair counts equals the minimum, since that range is nonempty and finite in the host.",
+      "dependencies": "The range is formed from the pair-count function with its first vertex fixed, and the order is the ordinary order on natural numbers.",
+      "hypotheses": "The host is finite and connected, and evaluation at a fixed vertex already gives an inhabitant of the host type.",
+      "nonvacuity": "The diagonal count supplies a value even in the smallest host, so the infimum uses an inhabited range.",
+      "quantifiers": "For each fixed vertex, the second vertex varies over the entire host vertex type when taking the range of pair counts.",
+      "scope_and_credit": "This minimization is the eccentric subgraph number of Pandey and Patra in Definition Three dot Two Nine on page ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two vertices with the same global maximum are both included. In a singleton host the unique vertex satisfies the predicate.",
+      "clause": "core-maximizers",
+      "conclusion": "The set passed to graph induction equals the full core vertex set, with every tied maximum retained.",
+      "definitions": "Membership uses a weak inequality with the candidate value on the upper side, so the set contains every maximizer of the eccentric number.",
+      "dependencies": "The predicate uses the reviewed eccentric-number definition and the ordering of natural numbers for its comparisons.",
+      "hypotheses": "Finite connectedness of the host gives a finite inhabited vertex set on which the eccentric numbers attain a maximum.",
+      "nonvacuity": "A maximum is attained on the nonempty finite set, so the induced core graph has at least one vertex.",
+      "quantifiers": "For a candidate host vertex the predicate compares its value with the value at every host vertex, including itself.",
+      "scope_and_credit": "Definition Three dot Two Nine of Pandey and Patra defines the core as the set of vertices having maximum eccentric subgraph number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton host has a singleton core. Across all inputs the claim permits hosts of arbitrary finite order and keeps all tied core vertices.",
+      "clause": "host-and-induced-isomorphism",
+      "conclusion": "The conclusion is the existence of an isomorphism from the input to the graph induced on the entire host core. Inversion gives the orientation in the question.",
+      "definitions": "Induction preserves exactly the host edges between core vertices. A SimpleGraph isomorphism is a vertex bijection preserving and reflecting adjacency.",
+      "dependencies": "The induced graph uses the reviewed core predicate. The existence clause imports only Mathlib and relies on no theorem answering the realization question.",
+      "hypotheses": "The existence body requires finite host vertices and a connected host. The host is simple and undirected by its graph type.",
+      "nonvacuity": "The conclusion requires an actual host and an isomorphism, so fulfilling the source requires all induced core vertices and their edges to match the input.",
+      "quantifiers": "For each connected finite input graph, the inner existence quantifiers choose a vertex type and a graph to serve as the host.",
+      "scope_and_credit": "This is the complete realization question posed by Pandey and Patra on page eleven. Their vertex transitivity theorem supplies a special case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4226209cddf6abce0f72caa3060cf06f9e72dbd011d06b226e316ce52c9c5737",
+  "repository": "lean4human/L4H-20261212-001312-76D0-RealizingGraphsInducedByEccentricCoreVertices",
+  "reviewer_operation": "site-review-Oai6Y6ypbSPLlsaTH9GidXnixG58VVG42vvyMg-GU3o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction supplies both graph domains, Definition Three dot Two Nine supplies the pair count, the minimum over all vertices and the set of all maximum points, and Question Three dot Three Seven supplies the universal input and existential host with induced graph isomorphism. The five anchored clauses cover these requirements and preserve diagonal counts, singleton graphs, tied maxima and the absence of an imposed order bound. The preceding Theorem Three dot Three Four treats vertex-transitive inputs, and the conclusion of the preprint provides no answer for arbitrary connected inputs.",
+  "source_digest": "4ce324d510add042e7de2c34f23a260fe05a28c789873dcf1bcd7027fc21bbcd",
+  "target_id": "proposition"
+}
